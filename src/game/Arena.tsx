@@ -1,21 +1,26 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, OrbitControls, Sky, Stars } from '@react-three/drei';
-import { Physics, RigidBody } from '@react-three/rapier';
+import { Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { Player, usePlayerInput } from './Player';
 
 function MovingObstacle({ position, color }: { position: [number, number, number]; color: string }) {
-  const mesh = THREE.useRef<THREE.Mesh>(null);
+  const body = useRef<RapierRigidBody>(null);
+  const previous = useRef(position[1]);
+
   useFrame(({ clock }) => {
-    if (mesh.current) {
-      mesh.current.position.y = position[1] + Math.sin(clock.elapsedTime * 1.7 + position[0]) * 0.45;
-      mesh.current.rotation.y += 0.008;
-    }
+    const rigid = body.current;
+    if (!rigid) return;
+    const nextY = position[1] + Math.sin(clock.elapsedTime * 1.7 + position[0]) * 0.45;
+    const current = rigid.translation();
+    rigid.setTranslation({ x: current.x, y: nextY, z: current.z }, true);
+    previous.current = nextY;
   });
+
   return (
-    <RigidBody type="fixed" colliders="cuboid" position={position}>
-      <mesh ref={mesh} castShadow receiveShadow>
+    <RigidBody ref={body} type="kinematicPosition" colliders="cuboid" position={position}>
+      <mesh castShadow receiveShadow>
         <boxGeometry args={[2.1, 0.65, 1.4]} />
         <meshStandardMaterial color={color} roughness={0.55} />
       </mesh>
@@ -63,6 +68,7 @@ function Course() {
 
 function Scene() {
   const { keys, onKeyDown, onKeyUp } = usePlayerInput();
+
   useEffect(() => {
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
@@ -70,7 +76,7 @@ function Scene() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  });
+  }, [onKeyDown, onKeyUp]);
 
   return (
     <>
