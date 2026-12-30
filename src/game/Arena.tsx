@@ -2,20 +2,19 @@ import { useEffect, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, OrbitControls, Sky, Stars } from '@react-three/drei';
 import { Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
+import { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { Player, usePlayerInput } from './Player';
 
 function MovingObstacle({ position, color }: { position: [number, number, number]; color: string }) {
   const body = useRef<RapierRigidBody>(null);
-  const previous = useRef(position[1]);
 
   useFrame(({ clock }) => {
     const rigid = body.current;
     if (!rigid) return;
     const nextY = position[1] + Math.sin(clock.elapsedTime * 1.7 + position[0]) * 0.45;
     const current = rigid.translation();
-    rigid.setTranslation({ x: current.x, y: nextY, z: current.z }, true);
-    previous.current = nextY;
+    rigid.setNextKinematicTranslation({ x: current.x, y: nextY, z: current.z });
   });
 
   return (
@@ -68,6 +67,8 @@ function Course() {
 
 function Scene() {
   const { keys, onKeyDown, onKeyUp } = usePlayerInput();
+  const controls = useRef<OrbitControlsImpl>(null);
+  const cameraTarget = useRef(new THREE.Vector3(0, 1, 5));
 
   useEffect(() => {
     window.addEventListener('keydown', onKeyDown);
@@ -78,6 +79,12 @@ function Scene() {
     };
   }, [onKeyDown, onKeyUp]);
 
+  useFrame((_, delta) => {
+    if (!controls.current) return;
+    controls.current.target.lerp(cameraTarget.current, 1 - Math.exp(-7 * delta));
+    controls.current.update();
+  });
+
   return (
     <>
       <Sky distance={450000} sunPosition={[5, 4, -3]} inclination={0.52} azimuth={0.25} />
@@ -87,11 +94,12 @@ function Scene() {
       <Environment preset="sunset" />
       <Physics gravity={[0, -19.81, 0]}>
         <Course />
-        <Player keys={keys} />
+        <Player keys={keys} cameraTarget={cameraTarget} />
       </Physics>
       <OrbitControls
+        ref={controls}
         makeDefault
-        target={[0, 1, 3]}
+        target={[0, 1, 5]}
         minDistance={5}
         maxDistance={12}
         maxPolarAngle={Math.PI / 2.05}
