@@ -95,7 +95,7 @@ function Scene() {
       <ambientLight intensity={1.15} />
       <directionalLight castShadow position={[8, 14, 7]} intensity={2.1} shadow-mapSize={[1024, 1024]} />
       <Environment preset="sunset" />
-      <Physics gravity={[0, -19.81, 0]}>
+      <Physics gravity={[0, -19.81, 0]} timeStep={1 / 60}>
         <Course />
         <Player keys={keys} cameraTarget={cameraTarget} />
       </Physics>
