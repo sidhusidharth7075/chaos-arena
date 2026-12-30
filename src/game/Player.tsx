@@ -24,7 +24,7 @@ export function Player({ keys, cameraTarget }: PlayerProps) {
     const position = rigid.translation();
     cameraTarget.current.set(position.x, position.y + 0.7, position.z);
     const currentVelocity = rigid.linvel();
-    const speed = keys.current.has('shift') ? 8.5 : 5.5;
+    const speed = keys.current.has('shift') ? 6.5 : 5.5;
 
     camera.getWorldDirection(cameraForward.current);
     cameraForward.current.y = 0;
@@ -83,7 +83,7 @@ export function Player({ keys, cameraTarget }: PlayerProps) {
       angularDamping={5}
       onCollisionEnter={() => { grounded.current = true; }}
     >
-      <CapsuleCollider args={[0.48, 0.38]} friction={0.8} restitution={0} />
+      <CapsuleCollider args={[0.48, 0.38]} friction={1} restitution={0} />
       <group ref={visual}>
         <mesh castShadow position={[0, 0.05, 0]}>
           <capsuleGeometry args={[0.48, 0.72, 6, 12]} />
