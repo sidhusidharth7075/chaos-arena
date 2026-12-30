@@ -1,8 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ComponentRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, OrbitControls, Sky, Stars } from '@react-three/drei';
 import { Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
-import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import * as THREE from 'three';
 import { Player, usePlayerInput } from './Player';
 
@@ -67,7 +66,7 @@ function Course() {
 
 function Scene() {
   const { keys, onKeyDown, onKeyUp } = usePlayerInput();
-  const controls = useRef<OrbitControlsImpl>(null);
+  const controls = useRef<ComponentRef<typeof OrbitControls>>(null);
   const cameraTarget = useRef(new THREE.Vector3(0, 1, 5));
 
   useEffect(() => {
