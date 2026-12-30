@@ -23,12 +23,12 @@ export default function App() {
       {screen === 'home' ? (
         <section className="hero">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="eyebrow-line" /> THE PARTY STARTS HERE</div>
+            <div className="eyebrow"><span className="eyebrow-line" /> A LITTLE MAZE. A BIG ESCAPE.</div>
             <h1>READY.<br /><span>SET.</span><br /><em>CHAOS!</em></h1>
-            <p className="hero-description">Tiny heroes. Huge trouble. Jump, dodge and out-chaos everyone in the arena.</p>
+            <p className="hero-description">Find the golden key, navigate the maze and escape through the locked gate.</p>
             <div className="hero-actions">
               <button className="primary-button" onClick={() => setScreen('practice')}>
-                ENTER PRACTICE ARENA <span>↗</span>
+                ENTER THE MAZE <span>↗</span>
               </button>
               <button className="secondary-button" onClick={() => setShowHelp((value) => !value)}>HOW TO PLAY</button>
             </div>
@@ -53,11 +53,11 @@ export default function App() {
       ) : (
         <section className="practice-screen">
           <div className="practice-heading">
-            <div><div className="eyebrow"><span className="eyebrow-line" /> TRAINING GROUNDS</div><h2>GET YOUR <em>CHAOS</em> ON</h2></div>
+            <div><div className="eyebrow"><span className="eyebrow-line" /> MAZE CHALLENGE</div><h2>FIND A WAY <em>OUT</em></h2></div>
             <button className="secondary-button" onClick={() => setScreen('home')}>← MAIN MENU</button>
           </div>
           <div className="game-frame"><Arena /></div>
-          <div className="practice-hint"><span className="keycap">W A S D</span> MOVE <span className="keycap">SPACE</span> JUMP <span className="keycap">SHIFT</span> SPRINT <span className="keycap">MOUSE</span> CAMERA</div>
+          <div className="practice-hint"><span className="keycap">W A S D</span> MOVE <span className="keycap">ARROWS</span> MOVE <span className="keycap">R</span> RESTART</div>
         </section>
       )}
 
@@ -65,8 +65,8 @@ export default function App() {
         <div className="help-panel">
           <button className="help-close" aria-label="Close help" onClick={() => setShowHelp(false)}>×</button>
           <strong>HOW TO PLAY</strong>
-          <p>Explore the practice arena using WASD. Jump over the colorful blocks, sprint with Shift and orbit the camera by dragging your mouse.</p>
-          <p>This is Phase 1: local movement and the 3D foundation. Multiplayer rooms arrive in a later phase.</p>
+          <p>Explore the maze from above using WASD or the arrow keys. Find the golden key to unlock the glowing exit.</p>
+          <p>Watch the corridors carefully. Walls block your path, and the exit stays locked until you collect the key.</p>
         </div>
       )}
       <footer className="footer"><span>© 2026 CHAOS ARENA</span><span>BUILT FOR THE BEAUTIFUL CHAOS <b>✦</b></span><span>PROTOTYPE v0.1</span></footer>
