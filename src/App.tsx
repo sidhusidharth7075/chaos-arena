@@ -32,7 +32,7 @@ export default function App() {
               </button>
               <button className="secondary-button" onClick={() => setShowHelp((value) => !value)}>HOW TO PLAY</button>
             </div>
-            <div className="hero-footnote"><span className="keycap">W</span><span className="keycap">A</span><span className="keycap">S</span><span className="keycap">D</span><span>TO MOVE</span><span className="footnote-divider" /><span className="keycap">SPACE</span><span>TO JUMP</span></div>
+            <div className="hero-footnote"><span className="keycap">W</span><span className="keycap">A</span><span className="keycap">S</span><span className="keycap">D</span><span>TO MOVE</span><span className="footnote-divider" /><span>FIND THE KEY · REACH THE EXIT</span></div>
           </div>
           <div className="hero-art">
             <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
