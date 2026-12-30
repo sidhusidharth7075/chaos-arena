@@ -79,11 +79,11 @@ export function Player({ keys, cameraTarget }: PlayerProps) {
       canSleep={false}
       position={[0, 2, 5]}
       enabledRotations={[false, false, false]}
-      linearDamping={3}
+      linearDamping={1.2}
       angularDamping={5}
       onCollisionEnter={() => { grounded.current = true; }}
     >
-      <CapsuleCollider args={[0.48, 0.38]} friction={1} restitution={0} />
+      <CapsuleCollider args={[0.48, 0.38]} friction={0.18} restitution={0} />
       <group ref={visual}>
         <mesh castShadow position={[0, 0.05, 0]}>
           <capsuleGeometry args={[0.48, 0.72, 6, 12]} />
