@@ -5,9 +5,10 @@ import * as THREE from 'three';
 
 type PlayerProps = {
   keys: MutableRefObject<Set<string>>;
+  cameraTarget: MutableRefObject<THREE.Vector3>;
 };
 
-export function Player({ keys }: PlayerProps) {
+export function Player({ keys, cameraTarget }: PlayerProps) {
   const body = useRef<RapierRigidBody>(null);
   const visual = useRef<THREE.Group>(null);
   const grounded = useRef(false);
@@ -21,6 +22,7 @@ export function Player({ keys }: PlayerProps) {
     if (!rigid) return;
 
     const position = rigid.translation();
+    cameraTarget.current.set(position.x, position.y + 0.7, position.z);
     const currentVelocity = rigid.linvel();
     const speed = keys.current.has('shift') ? 8.5 : 5.5;
 
