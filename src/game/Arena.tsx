@@ -1,23 +1,13 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, OrbitControls, Sky, Stars } from '@react-three/drei';
-import { CuboidCollider, Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
+import { CuboidCollider, Physics, RigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { Player, usePlayerInput } from './Player';
 
-function MovingObstacle({ position, color }: { position: [number, number, number]; color: string }) {
-  const body = useRef<RapierRigidBody>(null);
-
-  useFrame(({ clock }) => {
-    const rigid = body.current;
-    if (!rigid) return;
-    const nextY = position[1] + Math.sin(clock.elapsedTime * 1.7 + position[0]) * 0.45;
-    const current = rigid.translation();
-    rigid.setNextKinematicTranslation({ x: current.x, y: nextY, z: current.z });
-  });
-
+function Obstacle({ position, color }: { position: [number, number, number]; color: string }) {
   return (
-    <RigidBody ref={body} type="kinematicPosition" colliders={false} position={position}>
+    <RigidBody type="fixed" colliders={false} position={position}>
       <CuboidCollider args={[1.05, 0.325, 0.7]} friction={0.18} restitution={0} />
       <mesh castShadow receiveShadow>
         <boxGeometry args={[2.1, 0.65, 1.4]} />
@@ -42,7 +32,7 @@ function Course() {
         </mesh>
       </RigidBody>
       {tiles.map(([x, y, z, color], index) => (
-        <MovingObstacle key={index} position={[x, y, z]} color={color} />
+        <Obstacle key={index} position={[x, y, z]} color={color} />
       ))}
       <RigidBody type="fixed" colliders={false} position={[0, 0.5, -17]}>
         <CuboidCollider args={[5, 0.5, 1.5]} friction={0.25} restitution={0} />
