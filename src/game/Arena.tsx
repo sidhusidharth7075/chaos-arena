@@ -41,7 +41,6 @@ function MazeCamera() {
     camera.position.set(0, 19, 0.001);
     camera.up.set(0, 0, -1);
     camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
   }, [camera]);
   return null;
 }
@@ -176,6 +175,14 @@ function MazeScene({ onKeyFound, onEscape, resetToken }: { onKeyFound: () => voi
     const down = (event: KeyboardEvent) => {
       const key = event.key.toLowerCase();
       if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) event.preventDefault();
+      if (key === 'r') {
+        const start = world(START.row, START.col);
+        position.current.set(start.x, 0, start.z);
+        setHasKey(false);
+        setEscaped(false);
+        keys.current.clear();
+        return;
+      }
       keys.current.add(key);
     };
     const up = (event: KeyboardEvent) => keys.current.delete(event.key.toLowerCase());
