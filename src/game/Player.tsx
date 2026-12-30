@@ -81,7 +81,11 @@ export function Player({ keys, cameraTarget }: PlayerProps) {
       enabledRotations={[false, false, false]}
       linearDamping={1.2}
       angularDamping={5}
-      onCollisionEnter={() => { grounded.current = true; }}
+      onCollisionEnter={({ manifold }) => {
+        // Only floor-like contacts can ground the character. Side contacts must not.
+        const normal = manifold.normal();
+        if (Math.abs(normal.y) > 0.55) grounded.current = true;
+      }}
     >
       <CapsuleCollider args={[0.48, 0.38]} friction={0.18} restitution={0} />
       <group ref={visual}>
