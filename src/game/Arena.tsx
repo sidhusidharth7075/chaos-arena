@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, OrbitControls, Sky, Stars } from '@react-three/drei';
-import { Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
+import { CuboidCollider, Physics, RigidBody, type RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { Player, usePlayerInput } from './Player';
 
@@ -17,7 +17,8 @@ function MovingObstacle({ position, color }: { position: [number, number, number
   });
 
   return (
-    <RigidBody ref={body} type="kinematicPosition" colliders="cuboid" position={position}>
+    <RigidBody ref={body} type="kinematicPosition" colliders={false} position={position}>
+      <CuboidCollider args={[1.05, 0.325, 0.7]} friction={0.9} restitution={0} />
       <mesh castShadow receiveShadow>
         <boxGeometry args={[2.1, 0.65, 1.4]} />
         <meshStandardMaterial color={color} roughness={0.55} />
@@ -33,7 +34,8 @@ function Course() {
   ];
   return (
     <>
-      <RigidBody type="fixed" colliders="cuboid" position={[0, -0.5, -3]}>
+      <RigidBody type="fixed" colliders={false} position={[0, -0.5, -3]}>
+        <CuboidCollider args={[9, 0.5, 15]} friction={1} restitution={0} />
         <mesh receiveShadow>
           <boxGeometry args={[18, 1, 30]} />
           <meshStandardMaterial color="#4c5c9a" roughness={0.9} />
@@ -42,7 +44,8 @@ function Course() {
       {tiles.map(([x, y, z, color], index) => (
         <MovingObstacle key={index} position={[x, y, z]} color={color} />
       ))}
-      <RigidBody type="fixed" colliders="cuboid" position={[0, 0.5, -17]}>
+      <RigidBody type="fixed" colliders={false} position={[0, 0.5, -17]}>
+        <CuboidCollider args={[5, 0.5, 1.5]} friction={1} restitution={0} />
         <mesh castShadow receiveShadow>
           <boxGeometry args={[10, 1, 3]} />
           <meshStandardMaterial color="#75dfab" />
@@ -53,7 +56,8 @@ function Course() {
         <meshStandardMaterial color="#fff0a6" emissive="#d48a30" emissiveIntensity={0.25} />
       </mesh>
       {[-9, 9].map((x) => (
-        <RigidBody key={x} type="fixed" colliders="cuboid" position={[x, 3, -3]}>
+        <RigidBody key={x} type="fixed" colliders={false} position={[x, 3, -3]}>
+          <CuboidCollider args={[0.25, 3, 16]} friction={0.9} restitution={0} />
           <mesh castShadow>
             <boxGeometry args={[0.5, 6, 32]} />
             <meshStandardMaterial color="#303e73" />
